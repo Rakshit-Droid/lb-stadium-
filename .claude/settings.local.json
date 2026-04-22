@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:3001/ --max-time 30)",
+      "Bash(curl -s -o /dev/null -w \"events:%{http_code} venue:\" http://localhost:3001/events --max-time 60)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:3001/venue --max-time 60)",
+      "Bash(node -e \"const m = require\\('@phosphor-icons/react/dist/ssr'\\); console.log\\(Object.keys\\(m\\).filter\\(k => k.toLowerCase\\(\\).includes\\('wifi'\\) || k.toLowerCase\\(\\).includes\\('drop'\\)\\).join\\('\\\\n'\\)\\)\")",
+      "Bash(node --input-type=module -e \"import\\('@phosphor-icons/react/dist/ssr'\\).then\\(m => { const want = ['speaker', 'wheelchair', 'shield', 'wrench', 'truck', 'lightning']; want.forEach\\(w => console.log\\(w, '=>', Object.keys\\(m\\).filter\\(k => k.toLowerCase\\(\\).includes\\(w\\) && !k.toLowerCase\\(\\).includes\\('icon'\\)\\).slice\\(0, 6\\).join\\(', '\\)\\)\\) }\\)\")",
+      "Bash(curl -s -o /dev/null -w \"venue:%{http_code}\\\\n\" http://localhost:3001/venue --max-time 60)",
+      "Bash(curl -s -o /dev/null -w \"/:%{http_code} /events:\" http://localhost:3001/ --max-time 30)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code} /tickets:\" http://localhost:3001/events --max-time 30)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:3001/tickets --max-time 30)",
+      "Bash(taskkill //F //IM node.exe)"
+    ]
+  }
+}
